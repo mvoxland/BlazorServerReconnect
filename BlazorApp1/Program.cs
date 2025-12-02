@@ -1,10 +1,16 @@
-using BlazorApp1.Components;
+using Microsoft.AspNetCore.Components.Server;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddRazorComponents()
     .AddInteractiveServerComponents();
+
+builder.Services.Configure<CircuitOptions>(options =>
+{
+    options.DetailedErrors = true;
+    options.PersistedCircuitInMemoryRetentionPeriod = TimeSpan.FromSeconds(10); //from default 2 hours
+});
 
 var app = builder.Build();
 
