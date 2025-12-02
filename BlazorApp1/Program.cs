@@ -1,3 +1,4 @@
+using BlazorApp1.Components;
 using Microsoft.AspNetCore.Components.Server;
 
 var builder = WebApplication.CreateBuilder(args);
